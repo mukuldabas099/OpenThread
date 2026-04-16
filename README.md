@@ -133,13 +133,17 @@ Soil Sensor (RS485 side)        RS485 Module         ESP32-H2 (Sensor Node)
 
 ## 📂 Project Structure
 
+### On Your Development Machine (ESP-IDF)
+
+Both firmware projects live inside the ESP-IDF examples directory:
+
 ```
-smart-soil-monitor/
+$IDF_PATH/examples/openthread/
 │
-├── ot_cli/                         # ESP32-H2 Sensor Node firmware (ESP-IDF)
+├── ot_cli/                         # ESP32-H2 Sensor Node firmware (modified)
 │   ├── main/
 │   │   ├── esp_ot_cli.c            # Main app entry point; initializes Thread stack
-│   │   ├── esp_ot_config.h         # OpenThread and network configuration (channel, PAN ID, etc.)
+│   │   ├── esp_ot_config.h         # OpenThread and network config (channel, PAN ID, etc.)
 │   │   ├── sensor_task.c           # Modbus RTU read logic + JSON build + UDP send
 │   │   ├── sensor_task.h           # Header: function declarations and constants
 │   │   ├── CMakeLists.txt          # Build configuration for the main component
@@ -147,11 +151,18 @@ smart-soil-monitor/
 │   ├── CMakeLists.txt              # Top-level project CMake file
 │   └── README.md                   # This file
 │
-├── ot_rcp/                         # ESP32-H2 RCP firmware (from ESP-IDF examples)
-│   └── (standard esp-idf ot_rcp example, no modifications needed)
-│
-└── pi/
-    └── udp_listener.py             # UDP receiver script running on Raspberry Pi
+└── ot_rcp/                         # ESP32-H2 RCP firmware (unmodified, stock example)
+    └── main/
+        └── ...                     # No changes needed — flash as-is
+```
+
+> ℹ️ `$IDF_PATH` is the path where you cloned ESP-IDF (e.g. `~/esp/esp-idf`). Run `. $IDF_PATH/export.sh` to set up the environment before building.
+
+### On the Raspberry Pi
+
+```
+~/                                  # Pi home directory
+└── udp_listener.py                 # UDP receiver script (created manually on the Pi)
 ```
 
 ---
